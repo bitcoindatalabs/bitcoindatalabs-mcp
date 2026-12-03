@@ -50,22 +50,14 @@ def _normalize_rel_path(rel_path: str) -> str:
 
 
 def _find_local_file(repo: str, rel_path: str) -> Path | None:
-    """Resolve against BDL_GITHUB_ROOT (or default local github checkout dir if present)."""
+    """Resolve against the local checkout root in BDL_GITHUB_ROOT; without it, no local lookup."""
     if os.environ.get("BDL_FORCE_REMOTE", "").lower() in {"1", "true", "yes"}:
         return None
-    root_env = os.environ.get("BDL_GITHUB_ROOT")
-    candidates_roots: list[Path] = []
-    if root_env:
-        candidates_roots.append(Path(root_env).expanduser().resolve())
-    else:
-        default_root = Path("/home/sorukumar/dev/github")
-        if default_root.is_dir():
-            candidates_roots.append(default_root)
-    for root in candidates_roots:
-        candidate = root / repo / rel_path
-        if candidate.is_file():
-            return candidate
-    return None
+    root_env = os.environ.get("BDL_GITHUB_ROOT", "").strip()
+    if not root_env:
+        return None
+    candidate = Path(root_env).expanduser().resolve() / repo / rel_path
+    return candidate if candidate.is_file() else None
 
 
 def _is_fresh(path: Path, ttl_seconds: float) -> bool:
@@ -79,7 +71,7 @@ def resolve_file(repo: str, rel_path: str) -> Path:
     Resolve a Bitcoin Data Labs dataset file locally or lazily cache it from GitHub Raw.
 
     Order:
-      1. Local checkout under BDL_GITHUB_ROOT (or /home/sorukumar/dev/github).
+      1. Local checkout under BDL_GITHUB_ROOT, if that variable is set.
       2. Fresh cached copy under ~/.cache/bitcoindatalabs-mcp/<repo>/<rel_path>.
       3. Atomic HTTPS download from raw.githubusercontent.com/<org>/<repo>/main/<rel_path>.
     """

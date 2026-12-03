@@ -185,8 +185,8 @@ DATASETS: list[dict[str, str]] = [
         "tool": "get_oss_ecosystem_health",
     },
     {
-        "id": "coldcard-rng-tracker",
-        "repo": "coldcard-rng-tracker",
+        "id": "key-rotation-data",
+        "repo": "key-rotation-data",
         "title": "Coldcard Weak-RNG On-Chain Forensic Sweep Reconstruction (Aggregates)",
         "coverage": "10 attack waves, 4,925 verified drained single-sig addresses",
         "tool": "get_coldcard_forensics_summary",
@@ -617,9 +617,9 @@ def get_oss_ecosystem_health(
 
 def get_coldcard_forensics_summary() -> dict[str, Any]:
     """Get Coldcard weak-RNG on-chain sweep reconstruction aggregates (no victim PII)."""
-    summary = data_client.load_json("coldcard-rng-tracker", "docs/data/metrics_summary.json")
-    timeline = data_client.load_json("coldcard-rng-tracker", "docs/data/timeline.json")
-    sources = data_client.load_json("coldcard-rng-tracker", "docs/data/sources.json")
+    summary = data_client.load_json("key-rotation-data", "events/coldcard-2026/docs/data/metrics_summary.json")
+    timeline = data_client.load_json("key-rotation-data", "events/coldcard-2026/docs/data/timeline.json")
+    sources = data_client.load_json("key-rotation-data", "events/coldcard-2026/docs/data/sources.json")
     return {
         "attribution": ATTRIBUTION,
         "summary": summary,

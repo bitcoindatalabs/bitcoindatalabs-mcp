@@ -62,7 +62,7 @@ pytest -v
 | [`orange-funding-data`](https://github.com/bitcoindatalabs/orange-funding-data) | `get_ecosystem_funding` | 20 funding organizations & 277 sponsored open-source developers |
 | [`oss-app-stats`](https://github.com/bitcoindatalabs/oss-app-stats) | `get_oss_app_stats` | Release cadence, GitHub stars & download counts across 29 core OSS projects |
 | [`orange-eco-data`](https://github.com/bitcoindatalabs/orange-eco-data) | `get_oss_ecosystem_health` | 1,009 ecosystem repos & 109 curated projects across 14 layers: security maturity tiers, `SECURITY.md` coverage, and issue health |
-| [`coldcard-rng-tracker`](https://github.com/bitcoindatalabs/coldcard-rng-tracker) | `get_coldcard_forensics_summary` | Aggregate Coldcard weak-RNG sweep metrics, 10 attack waves & timeline (aggregates only) |
+| [`key-rotation-data`](https://github.com/bitcoindatalabs/key-rotation-data) | `get_coldcard_forensics_summary` | Aggregate Coldcard weak-RNG sweep metrics, 10 attack waves & timeline (aggregates only) |
 | [`mining-pools-data`](https://github.com/bitcoindatalabs/mining-pools-data) | `get_mining_pool_concentration` | 167 mining pools tracked with per-year HHI and top-3 share across `2009`–`2026` |
 
 ### Read-Only MCP Resources & Prompts

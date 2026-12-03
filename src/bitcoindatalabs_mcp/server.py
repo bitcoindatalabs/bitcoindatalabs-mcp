@@ -131,7 +131,7 @@ def get_oss_ecosystem_health(
 
 @mcp.tool(annotations=READ_ONLY_ANNOTATIONS)
 def get_coldcard_forensics_summary() -> dict[str, Any]:
-    """Get aggregate Coldcard weak-RNG sweep metrics, timeline, and external cross-validation sources."""
+    """Get aggregate Coldcard weak-RNG sweep metrics and external cross-validation sources."""
     return queries.get_coldcard_forensics_summary()
 
 
@@ -179,7 +179,7 @@ def ecosystem_health_resource() -> str:
 
 @mcp.resource("bdl://coldcard/summary", mime_type="application/json")
 def coldcard_summary_resource() -> str:
-    """Aggregate Coldcard weak-RNG forensic metrics and timeline."""
+    """Aggregate Coldcard weak-RNG forensic metrics."""
     return _json_str(queries.get_coldcard_forensics_summary())
 
 

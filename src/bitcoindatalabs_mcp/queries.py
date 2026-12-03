@@ -188,7 +188,7 @@ DATASETS: list[dict[str, str]] = [
         "id": "key-rotation-data",
         "repo": "key-rotation-data",
         "title": "Coldcard Weak-RNG On-Chain Forensic Sweep Reconstruction (Aggregates)",
-        "coverage": "10 attack waves, 4,925 verified drained single-sig addresses",
+        "coverage": "6,589 drained outputs (1,383.75 BTC, July 30-31, 2026); all 4,925 Coldcard Watch addresses matched",
         "tool": "get_coldcard_forensics_summary",
     },
     {

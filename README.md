@@ -1,82 +1,72 @@
-<!-- mcp-name: io.github.bitcoindatalabs/bitcoindatalabs-mcp -->
-
-# bitcoindatalabs-mcp
+# Bitcoin Data Labs MCP (`bitcoindatalabs-mcp`)
 
 [![PyPI](https://img.shields.io/pypi/v/bitcoindatalabs-mcp.svg)](https://pypi.org/project/bitcoindatalabs-mcp/)
-[![bitcoindatalabs/bitcoindatalabs-mcp MCP server](https://glama.ai/mcp/servers/bitcoindatalabs/bitcoindatalabs-mcp/badges/score.svg)](https://glama.ai/mcp/servers/bitcoindatalabs/bitcoindatalabs-mcp)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](pyproject.toml)
-[![Organization: Bitcoin Data Labs](https://img.shields.io/badge/Org-Bitcoin%20Data%20Labs-f7931a.svg)](https://bitcoindatalabs.org)
+[![License: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-orange.svg)](https://github.com/bitcoindatalabs/mcp-data)
+[![Remote MCP](https://img.shields.io/badge/Remote%20MCP-mcp.bitcoindatalabs.org-f7931a.svg)](https://bitcoindatalabs.org/mcp/)
 
-Zero-clone **Model Context Protocol (MCP)** server for [Bitcoin Data Labs](https://bitcoindatalabs.org) open telemetry, open-source ecosystem security metrics, and reproducible empirical research.
+**The comprehensive, open-data Model Context Protocol (MCP) server for Bitcoin, Lightning Network, Layer 2s, Mining Pools, and Bitcoin Open-Source Engineering.**
 
-Query **1,009 ecosystem OSS repositories**, **Bitcoin Core governance & BIPs**, **developer funding**, **six peer-cited Bitcoin & Lightning security studies (`arXiv:2610.20952`, `2610.30350`, `2611.16311`, `2611.39760`, `2612.21075`, `2612.26891`), live Lightning node PlebRank lookup**, **mining pool HHI concentration**, and **aggregate on-chain forensics** inside Claude, Cursor, Antigravity, or VS Code — without cloning any data repositories.
+Built by [Bitcoin Data Labs](https://bitcoindatalabs.org) (501(c)(3) nonprofit). Every tool response carries built-in provenance (`data_through`, `published_at`, `definition`, `dashboard_url`, `fact_url`, and quote-ready attribution `"Source: Bitcoin Data Labs (bitcoindatalabs.org)"`) backed by SHA-256-verified publish-time facts in [`bitcoindatalabs/mcp-data`](https://github.com/bitcoindatalabs/mcp-data).
 
 ---
 
-## Quick Start (Zero Clone)
+## Quick Connect (2 Ways — Both Free, Zero Auth)
 
-`bitcoindatalabs-mcp` lazily fetches only the JSON and Parquet files your query needs from `github.com/bitcoindatalabs/*` and caches them in `~/.cache/bitcoindatalabs-mcp/` (DuckDB queries Parquet slices in memory).
+### 1. Remote MCP — Zero Install (Recommended for Journalists, Analysts, Claude.ai, ChatGPT & Desktop Connectors)
 
-### Claude Desktop / Cursor / Antigravity (`mcpServers`)
+Paste one URL into your AI client's Remote MCP / Connector settings:
+
+```text
+https://mcp.bitcoindatalabs.org/mcp
+```
+
+### 2. Local `uvx` (Recommended for Developers, Claude Code, Cursor, Antigravity & Offline Caching)
 
 ```json
 {
   "mcpServers": {
     "bitcoindatalabs-mcp": {
       "command": "uvx",
-      "args": ["bitcoindatalabs-mcp"]
+      "args": ["bitcoindatalabs-mcp@latest"]
     }
   }
 }
 ```
 
-### Local Python Install (also installs the `bdl-mcp` CLI alias)
+Or via Claude Code CLI:
 
 ```bash
-pip install bitcoindatalabs-mcp
-bitcoindatalabs-mcp   # or CLI alias: bdl-mcp
-```
-
-For local development against cloned `bitcoindatalabs/*` repositories, set `BDL_GITHUB_ROOT` to avoid HTTPS requests:
-
-```bash
-export BDL_GITHUB_ROOT=/path/to/github/checkouts
-pip install -e ".[dev]"
-pytest -v
+claude mcp add --transport http bitcoindatalabs https://mcp.bitcoindatalabs.org/mcp
+# or local stdio:
+claude mcp add bitcoindatalabs -- uvx bitcoindatalabs-mcp@latest
 ```
 
 ---
 
-## Datasets, Tools & Resources (`14` Repositories, `17` Tools, `9` Resources)
+## 13 Persona-Driven Tools (Identical on Remote HTTP & Local `uvx`)
 
-| Repository | MCP Tool | Empirical Coverage |
-| :--- | :--- | :--- |
-| Meta / Papers | `list_datasets`, `get_research_papers` | Full catalog + summaries, arXiv DOIs, explainer URLs & BibTeX for all 6 Bitcoin & Lightning arXiv papers |
-| [`ln-client-diversity`](https://github.com/bitcoindatalabs/ln-client-diversity) | `get_ln_client_diversity` | 857 gossip snapshots, 132,360 closes, 2026 CLN shutdown metrics (`arXiv:2610.20952`) |
-| [`ln-upgrade-dynamics`](https://github.com/bitcoindatalabs/ln-upgrade-dynamics) | `get_ln_upgrade_dynamics` | 814 usable daily snapshots, 12 disclosures, release-line patch lag (`arXiv:2610.30350`) |
-| [`ln-force-close-costs`](https://github.com/bitcoindatalabs/ln-force-close-costs) | `get_ln_force_close_costs` | 973,581 channel closes (523,815 force closes) through block 974,041 (`arXiv:2611.16311`) |
-| [`mempool-policy-adoption`](https://github.com/bitcoindatalabs/mempool-policy-adoption) | `get_mempool_policy_adoption` | 7 Bitcoin Core mempool policy changes dated across 22 pools and node snapshots (`arXiv:2611.39760`) |
-| [`cold-storage-key-rotation`](https://github.com/bitcoindatalabs/cold-storage-key-rotation) | `get_key_rotation_dynamics` | Wallet vulnerability disclosures (Android 2013, 2023 non-theft, Coldcard 2026) key rotation lags (`arXiv:2612.21075`) |
-| [`pq-exposure-migration`](https://github.com/bitcoindatalabs/pq-exposure-migration) | `get_pq_exposure_migration` | Key-level BIP 362 quantum-exposed Bitcoin supply & flows, 2009–2026 (`arXiv:2612.26891`) |
-| [`lightning-data`](https://github.com/bitcoindatalabs/lightning-data) | `get_ln_network_snapshot`, `lookup_ln_node` | Weekly network snapshot + DuckDB PlebRank top-node leaderboard & live node lookup by alias/pubkey (`node_profile.parquet`) |
-| [`orange-dev-tracker`](https://github.com/bitcoindatalabs/orange-dev-tracker) | `get_core_dev_health` | Monthly *State of Bitcoin Core* engineering KPIs, review health & maintainer footprints |
-| [`orange-dev-data`](https://github.com/bitcoindatalabs/orange-dev-data) | `get_core_dev_health`, `get_bip_status` | Maintainer footprints + DuckDB search over 218 BIPs (`Deployed`, `Draft`, `Closed`, `Complete`) |
-| [`orange-funding-data`](https://github.com/bitcoindatalabs/orange-funding-data) | `get_ecosystem_funding` | 20 funding organizations & 277 sponsored open-source developers |
-| [`oss-app-stats`](https://github.com/bitcoindatalabs/oss-app-stats) | `get_oss_app_stats` | Release cadence, GitHub stars & download counts across 29 core OSS projects |
-| [`orange-eco-data`](https://github.com/bitcoindatalabs/orange-eco-data) | `get_oss_ecosystem_health` | 1,009 ecosystem repos & 109 curated projects across 14 layers: security maturity tiers, `SECURITY.md` coverage, and issue health |
-| [`key-rotation-data`](https://github.com/bitcoindatalabs/key-rotation-data) | `get_coldcard_forensics_summary` | Aggregate Coldcard weak-RNG sweep metrics: 6,589 outputs (1,383.75 BTC) drained July 30–31, 2026, plus external cross-checks (aggregates only) |
-| [`mining-pools-data`](https://github.com/bitcoindatalabs/mining-pools-data) | `get_mining_pool_concentration` | 167 mining pools tracked with per-year HHI and top-3 share across `2009`–`2026` |
-
-### Read-Only MCP Resources & Prompts
-
-- **Resources:** `bdl://attribution`, `bdl://overview`, `bdl://papers`, `bdl://lightning/snapshot`, `bdl://core-dev/latest`, `bdl://ecosystem`, `bdl://coldcard/summary`
-- **Prompts:** `lightning_security_brief`, `core_governance_brief`, `regulatory_data_brief`
+| Tool | What It Answers |
+|---|---|
+| `search_catalog` | Discover all 18 metrics, 12 leaderboards, 5 report series, 7 research studies, freshness dates, and explicit out-of-scope boundaries |
+| `get_metric` | Verified time-series & structural metrics: Core PR merges (with exact YTD vs. prior-year same-date parity), time-to-merge, commits, active reviewers, open backlog, bus factor, sponsored vs. independent share, aggregate geography (`k >= 5`), Core vs. Knots, releases, daily LN capacity/deltas, weekly LN flows, 2009–2026 mining HHI (`0–10,000`), Liquid reserves & peg-out delays, ecosystem migrations & monthly activity |
+| `get_leaderboard` | Ranked leaderboards (bots & merge commits explicitly separated): Core top authors (commits & PRs), human reviewers, maintainers, LN PlebRank, LN capacity (entities & nodes), weekly LN movers, mining pools (`1d`/`7d`/`30d`/`90d`/`2026_ytd`/`2025`/`all_time` with 95% sampling noise), 1,009 ecosystem repos, 29+ OSS apps, developer sponsors, and top multi-repo ecosystem developers |
+| `get_report` | Full recurring publication archive: **This Week in Bitcoin** (`twib`, 30+ weeks), **State of Bitcoin Core** (`core_monthly`, PDF links), **Weekly Lightning Report** (`ln_weekly`, 13+ weeks + PDFs), **Monthly Lightning Digest** (`ln_monthly`), and **Deep Dives** (`deep_dives`) |
+| `search_discussions` | Search 98+ weekly Bitcoin Core Dev IRC meetings (AI-labeled synopses + primary IRC log URLs) and 7d/30d/90d Delving Bitcoin & Bitcoin-Dev Mailing List discussion pulse |
+| `lookup_contributor` | Full Bitcoin Core contributor dossier (commits, PRs, reviews, latency, BIPs, funding sponsors, expertise domains, recent yearly output — no emails, no per-person geography) |
+| `lookup_ln_nodes` | Look up or side-by-side compare 1–5 public Lightning nodes or multi-node operators (`ACINQ`, `Bitfinex`, `Kraken`, `LNBIG`), with entity totals, spoofable-alias pubkeys, exact shared channels, and operator-disclosed-only client labels |
+| `lookup_mining_pool` | Profiles across 167+ Bitcoin mining pools from genesis to tip plus recent unknown mining clusters |
+| `lookup_ecosystem_project` | Search 109 curated projects & 1,009 Bitcoin OSS repos for stars, security maturity tier, `SECURITY.md`, issue health, bus factor, and review ratio |
+| `get_l2_audit` | Independent cross-chain Liquid Network audit: mainchain BTC reserves vs. L-BTC supply, backing ratio, DynaFed custody, peg-out p50/p95 wait times, halts, block gaps, incidents, and verification boundaries |
+| `get_bip_status` | Search all 220 Bitcoin Improvement Proposals by number, keyword, author, theme, or status |
+| `lookup_funding` | Query 20+ grant organizations, 277+ sponsored developers, Core commit footprints, and 1-year maintainer funding Sankey |
+| `search_research` | Query all 6 Bitcoin Data Labs arXiv `cs.CR` security studies (DOIs, BibTeX, empirical metrics) + Coldcard weak-RNG aggregate forensics |
 
 ---
 
-## Data Ethics & Attribution
-
-- Security outputs are **aggregates only** (no per-node vulnerability rankings or victim PII).
-- Server code is **MIT**-licensed; underlying Bitcoin Data Labs datasets are published under **CC BY 4.0**.
-- Attribution: `Source: Bitcoin Data Labs (bitcoindatalabs.org)` — ORCID [`0009-0004-7944-3492`](https://orcid.org/0009-0004-7944-3492).
+## Privacy, Integrity & Attribution Guarantees
+- **Data License:** CC BY 4.0 — Credit: `Source: Bitcoin Data Labs (bitcoindatalabs.org)`
+- **Code License:** MIT
+- **Privacy by Design:** Zero raw email addresses; zero per-person developer geography (country/region aggregates `k >= 5` only); per-node Lightning client family shown only when operator-disclosed; AI-summarized TWIB/IRC text explicitly labeled `summary_origin: "ai_summarized"` with primary log links.
+- **Explicit Out-of-Scope Boundaries:** Bitcoin Data Labs does **not** publish BTC spot prices, ETF flows, exchange reserves, or private Lightning channel balances.
+- **Corrections & Suppression Contact:** `sorukumar@bitcoindatalabs.org`

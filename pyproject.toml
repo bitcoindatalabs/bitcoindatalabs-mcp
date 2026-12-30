@@ -1,12 +1,11 @@
-
 [build-system]
 requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "bitcoindatalabs-mcp"
-version = "0.2.1"
-description = "Zero-clone Model Context Protocol (MCP) server for Bitcoin Data Labs open telemetry: 6 arXiv security studies (Lightning, mempool policy, key rotation, post-quantum exposure), live Lightning node lookup, Bitcoin Core governance, BIPs, 1,009 OSS repos, and mining HHI."
+version = "1.0.0"
+description = "Comprehensive Bitcoin & Lightning MCP server: Core PRs/commits/reviewers, This Week in Bitcoin & IRC meetings, LN reports & entity comparison, Liquid L2 audit, 2009-2026 mining HHI, 1,009 OSS repos, funding, and 6 arXiv cs.CR studies."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -19,16 +18,16 @@ keywords = [
   "bitcoin",
   "lightning-network",
   "bitcoin-data-labs",
+  "liquid-network",
+  "mining-pools",
   "open-source-software",
-  "supply-chain-security",
   "security-research",
-  "duckdb",
-  "parquet",
 ]
 classifiers = [
-  "Development Status :: 4 - Beta",
+  "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
   "Intended Audience :: Science/Research",
+  "Intended Audience :: Financial and Insurance Industry",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
@@ -37,13 +36,15 @@ classifiers = [
 ]
 dependencies = [
   "mcp>=2.0.0",
-  "duckdb>=1.1.0",
   "httpx>=0.27.0",
 ]
 
 [project.optional-dependencies]
 dev = [
   "pytest>=8.0",
+]
+sql = [
+  "duckdb>=1.1.0",
 ]
 
 [project.scripts]
@@ -53,6 +54,7 @@ bdl-mcp = "bitcoindatalabs_mcp.server:main"
 [project.urls]
 Homepage = "https://bitcoindatalabs.org"
 Repository = "https://github.com/bitcoindatalabs/bitcoindatalabs-mcp"
+"Remote MCP" = "https://mcp.bitcoindatalabs.org/mcp"
 "Research" = "https://bitcoindatalabs.org/research.html"
 "Data Catalog" = "https://bitcoindatalabs.org/data/"
 "MCP Docs" = "https://bitcoindatalabs.org/mcp/"

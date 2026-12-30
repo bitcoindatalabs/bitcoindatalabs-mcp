@@ -1,46 +1,55 @@
-"""Live remote canary: asserts every raw.githubusercontent.com dataset path returns HTTP 200."""
+"""Live remote canary tests verifying https://mcp.bitcoindatalabs.org and bitcoindatalabs/mcp-data over HTTPS."""
 
 from __future__ import annotations
 
-import re
+import asyncio
+import json
 from pathlib import Path
 
 import httpx
 import pytest
+from mcp import ClientSession
+from mcp.client.streamable_http import streamable_http_client
 
-from bitcoindatalabs_mcp import queries
-
-
-def test_remote_all_referenced_paths_return_200() -> None:
-    src = Path(queries.__file__).read_text(encoding="utf-8")
-    pairs: set[tuple[str, str]] = set()
-    for m in re.finditer(r'load_json\(\s*"([^"]+)"\s*,\s*"([^"]+)"', src):
-        pairs.add((m.group(1), m.group(2)))
-    for m in re.finditer(r'\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*\)', src):
-        if "/" in m.group(2):
-            pairs.add((m.group(1), m.group(2)))
-
-    assert len(pairs) >= 30
-    failures: list[str] = []
-    with httpx.Client(timeout=15.0, follow_redirects=True) as client:
-        for repo, path in sorted(pairs):
-            if "{" in path:
-                continue
-            url = f"https://raw.githubusercontent.com/bitcoindatalabs/{repo}/main/{path}"
-            resp = client.head(url)
-            if resp.status_code != 200:
-                failures.append(f"{resp.status_code} {repo}/{path}")
-    assert not failures, f"Broken remote dataset paths: {failures}"
+from bitcoindatalabs_mcp import manifest_client as mc
+from bitcoindatalabs_mcp import tools
 
 
-def test_remote_core_and_bips_end_to_end(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("BDL_FORCE_REMOTE", "1")
+def test_remote_production_manifest_and_python_tools(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    mc.reset_memory_cache()
+    monkeypatch.setenv("BDL_MANIFEST_URL", mc.DEFAULT_MANIFEST_URL)
     monkeypatch.setenv("BDL_MCP_CACHE_DIR", str(tmp_path))
 
-    core = queries.get_core_dev_health("latest")
-    assert core["maintainer_count"] >= 10
-    assert len(core["kpis"]) >= 4
+    cat = tools.search_catalog()
+    assert cat["data"]["schema_version"] == "1.0.0"
+    assert len(cat["data"]["metrics"]) >= 16
 
-    bips = queries.get_bip_status(query="340", limit=10)
-    assert bips["total_bips"] >= 200
-    assert bips["total_returned"] >= 1
+    prs = tools.get_metric("core_prs_merged", start="2026-01", end="2026-12", granularity="month")
+    nov = next((r for r in prs["data"]["series"] if r["period"] == "2026-11"), None)
+    assert nov and nov["value"] == 155
+
+    twib = tools.get_report("twib", period="latest")
+    assert twib["provenance"]["summary_origin"] == "ai_summarized"
+
+    ln = tools.lookup_ln_nodes(["ACINQ", "Bitfinex"])
+    assert len(ln["data"]["results"]) == 2
+    assert ln["data"]["shared_channels"] is not None
+
+
+def test_remote_production_streamable_http_mcp() -> None:
+    health = httpx.get("https://mcp.bitcoindatalabs.org/health", timeout=15.0)
+    assert health.status_code == 200
+    assert health.json()["status"] == "ok"
+
+    async def _run() -> None:
+        async with streamable_http_client("https://mcp.bitcoindatalabs.org/mcp") as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                tlist = await session.list_tools()
+                assert len(tlist.tools) == 13
+                res = await session.call_tool("get_l2_audit", {"network": "liquid"})
+                payload = json.loads(res.content[0].text)
+                assert "is_backed" not in payload["data"]
+                assert payload["data"]["latest_reserves"]["reserve_btc"] > 500
+
+    asyncio.run(_run())

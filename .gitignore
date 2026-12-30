@@ -5,4 +5,8 @@ __pycache__/
 dist/
 build/
 *.egg-info/
-.DS_Store
+worker/node_modules/
+worker/dist/
+worker/public/
+worker/.wrangler/
+worker/worker-configuration.d.ts

@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bitcoindatalabs-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/mcp", "/health", "/"]
+  },
+  "routes": [
+    {
+      "pattern": "mcp.bitcoindatalabs.org",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "DATA_FALLBACK_BASE_URL": "https://raw.githubusercontent.com/bitcoindatalabs/mcp-data/main"
+  }
+}

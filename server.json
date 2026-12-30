@@ -2,30 +2,36 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bitcoindatalabs/bitcoindatalabs-mcp",
   "title": "Bitcoin Data Labs MCP",
-  "description": "Zero-clone Bitcoin & Lightning telemetry: 6 arXiv studies, LN lookup, Core health, BIPs & HHI.",
+  "description": "Open Bitcoin & Lightning telemetry: Core PRs, TWIB, LN reports, Liquid L2, mining HHI & 6 papers.",
   "repository": {
     "url": "https://github.com/bitcoindatalabs/bitcoindatalabs-mcp",
     "source": "github"
   },
-  "version": "0.2.1",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.bitcoindatalabs.org/mcp"
+    }
+  ],
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "bitcoindatalabs-mcp",
-      "version": "0.2.1",
+      "version": "1.0.0",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
-          "name": "BDL_GITHUB_ROOT",
-          "description": "Optional path to local bitcoindatalabs git checkouts to bypass HTTPS fetching.",
+          "name": "BDL_MANIFEST_URL",
+          "description": "Optional manifest.json URL or local path override (defaults to https://mcp.bitcoindatalabs.org/manifest.json).",
           "isRequired": false,
           "isSecret": false
         },
         {
           "name": "BDL_MCP_CACHE_DIR",
-          "description": "Optional cache directory for downloaded JSON/Parquet slices (defaults to ~/.cache/bitcoindatalabs-mcp).",
+          "description": "Optional SHA-256 content-addressed cache directory (defaults to ~/.cache/bitcoindatalabs-mcp).",
           "isRequired": false,
           "isSecret": false
         }

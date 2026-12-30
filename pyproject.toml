@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bitcoindatalabs-mcp"
-version = "0.2.0"
+version = "0.2.1"
 description = "Zero-clone Model Context Protocol (MCP) server for Bitcoin Data Labs open telemetry: 6 arXiv security studies (Lightning, mempool policy, key rotation, post-quantum exposure), live Lightning node lookup, Bitcoin Core governance, BIPs, 1,009 OSS repos, and mining HHI."
 readme = "README.md"
 license = "MIT"

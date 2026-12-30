@@ -479,15 +479,22 @@ def get_core_dev_health(month: str = "latest") -> dict[str, Any]:
         else f"data/monthly_snapshots/monthly_{clean_month.replace('-', '')}.json"
     )
     snap = data_client.load_json("orange-dev-tracker", rel)
-    maintainers = data_client.load_json("orange-dev-data", "data/enriched/maintainer_footprints.json")
+    maint_doc = data_client.load_json("orange-dev-data", "output/shared/maintainers/stats_maintainers.json")
+    maint_list = maint_doc.get("maintainers") or []
     return {
         "target_month": snap.get("target_month"),
         "data_through": snap.get("data_through"),
         "headline": snap.get("headline"),
         "kpis": snap.get("kpis"),
         "scorecard": snap.get("scorecard"),
-        "maintainer_count": len(maintainers),
-        "maintainers": list(maintainers.keys()),
+        "active_maintainer_count": (maint_doc.get("active") or {}).get("total"),
+        "maintainer_count": len(maint_list),
+        "maintainers": [m.get("name") or m.get("id") for m in maint_list],
+        "active_maintainers": [
+            {"name": m.get("name"), "sponsor": m.get("sponsor")}
+            for m in maint_list
+            if str(m.get("status", "")).lower() == "active"
+        ],
     }
 
 
@@ -498,35 +505,36 @@ def get_bip_status(
 ) -> dict[str, Any]:
     """Search Bitcoin Improvement Proposals (BIPs) by keyword, number, or status."""
     lim = max(1, min(int(limit), 100))
-    clauses = ["1=1"]
-    params: list[Any] = []
-    if query:
-        q = f"%{query.strip()}%"
-        clauses.append("(bip_id ILIKE ? OR title ILIKE ? OR layer ILIKE ?)")
-        params.extend([q, q, q])
-    if status:
-        clauses.append("status ILIKE ?")
-        params.append(f"%{status.strip()}%")
-    where_sql = " AND ".join(clauses)
-    rows = data_client.query_parquet(
-        {"bips": ("orange-dev-data", "data/enriched/bips_refined.parquet")},
-        f"""
-        SELECT bip_id, title, status, type, layer, created_date_header, author_names
-        FROM bips
-        WHERE {where_sql}
-        ORDER BY bip_id ASC
-        LIMIT ?
-        """,
-        params + [lim],
-    )
-    status_counts = data_client.query_parquet(
-        {"bips": ("orange-dev-data", "data/enriched/bips_refined.parquet")},
-        "SELECT status, COUNT(*) AS count FROM bips GROUP BY status ORDER BY count DESC",
-    )
+    raw_bips = data_client.load_json("orange-dev-data", "output/tracker/bips_ui.json")
+    status_counter = Counter(str(b.get("status") or "Unknown") for b in raw_bips)
+    status_counts = [
+        {"status": st, "count": cnt}
+        for st, cnt in status_counter.most_common()
+    ]
+    q_needle = query.strip().lower() if query else None
+    s_needle = status.strip().lower() if status else None
+    matched = []
+    for b in raw_bips:
+        if s_needle and s_needle not in str(b.get("status") or "").lower():
+            continue
+        if q_needle:
+            hay = " ".join([
+                str(b.get("bip_id") or ""),
+                f"bip-{b.get('bip_id') or ''}",
+                f"bip {b.get('bip_id') or ''}",
+                str(b.get("title") or ""),
+                str(b.get("theme") or ""),
+                str(b.get("authors") or ""),
+            ]).lower()
+            if q_needle not in hay:
+                continue
+        matched.append(b)
+    matched.sort(key=lambda b: (int(b["bip_id"]) if str(b.get("bip_id", "")).isdigit() else 999999, str(b.get("bip_id", ""))))
     return {
-        "total_returned": len(rows),
+        "total_bips": len(raw_bips),
+        "total_returned": min(len(matched), lim),
         "status_breakdown": status_counts,
-        "bips": rows,
+        "bips": matched[:lim],
     }
 
 

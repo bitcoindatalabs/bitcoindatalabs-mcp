@@ -17,7 +17,7 @@ import * as tools from "./tools.js";
 const SERVER_INFO = {
   name: "bitcoindatalabs-mcp",
   title: "Bitcoin Data Labs MCP",
-  version: "1.0.0",
+  version: "1.0.1",
   websiteUrl: "https://bitcoindatalabs.org/mcp/",
 };
 
@@ -233,7 +233,7 @@ async function handleJsonRpc(store: FactStore, req: JsonRpcReq): Promise<Record<
         const args = (params.arguments || {}) as Record<string, unknown>;
         const payload = await dispatchTool(store, name, args);
         return rpcOk(req.id, {
-          content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
+          content: [{ type: "text", text: JSON.stringify(payload) }],
           structuredContent: payload,
           isError: false,
         });
@@ -244,7 +244,7 @@ async function handleJsonRpc(store: FactStore, req: JsonRpcReq): Promise<Record<
         const uri = String(params.uri || "");
         const payload = await readResource(store, uri);
         return rpcOk(req.id, {
-          contents: [{ uri, mimeType: "application/json", text: JSON.stringify(payload, null, 2) }],
+          contents: [{ uri, mimeType: "application/json", text: JSON.stringify(payload) }],
         });
       }
       case "prompts/list":

@@ -1,3 +1,5 @@
+<!-- mcp-name: io.github.bitcoindatalabs/bitcoindatalabs-mcp -->
+
 # Bitcoin Data Labs MCP (`bitcoindatalabs-mcp`)
 
 [![PyPI](https://img.shields.io/pypi/v/bitcoindatalabs-mcp.svg)](https://pypi.org/project/bitcoindatalabs-mcp/)

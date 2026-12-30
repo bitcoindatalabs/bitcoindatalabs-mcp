@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bitcoindatalabs-mcp"
-version = "1.0.0"
+version = "1.0.1"
 description = "Comprehensive Bitcoin & Lightning MCP server: Core PRs/commits/reviewers, This Week in Bitcoin & IRC meetings, LN reports & entity comparison, Liquid L2 audit, 2009-2026 mining HHI, 1,009 OSS repos, funding, and 6 arXiv cs.CR studies."
 readme = "README.md"
 license = "MIT"

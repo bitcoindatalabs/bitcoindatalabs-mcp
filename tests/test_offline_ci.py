@@ -133,3 +133,13 @@ def test_server_manifest_and_version_sync() -> None:
     assert 1 <= len(srv["description"]) <= 100
     assert 1 <= len(srv["title"]) <= 100
     assert srv["version"] == py_ver == srv["packages"][0]["version"]
+
+
+def test_registry_ownership_and_version_sync() -> None:
+    root = Path(__file__).resolve().parents[1]
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    assert "mcp-name: io.github.bitcoindatalabs/bitcoindatalabs-mcp" in readme
+    srv = json.loads((root / "server.json").read_text(encoding="utf-8"))
+    from bitcoindatalabs_mcp import __version__
+    assert srv["version"] == __version__
+    assert srv["packages"][0]["version"] == __version__

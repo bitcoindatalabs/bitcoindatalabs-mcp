@@ -34,6 +34,7 @@ PAPERS: list[dict[str, Any]] = [
         "date": "2026-10-21",
         "repo": "https://github.com/bitcoindatalabs/ln-client-diversity",
         "url": "https://arxiv.org/abs/2610.20952",
+        "explainer_url": "https://bitcoindatalabs.org/deep-dives/analyses/2026-11-client-diversity-explained/",
         "finding": "The damage from a software failure depends on whether it reaches the network's hubs, not on how many nodes run the failing software.",
         "key_metrics": {
             "lnd_node_share_pct": 80,
@@ -66,6 +67,7 @@ PAPERS: list[dict[str, Any]] = [
         "date": "2026-10-21",
         "repo": "https://github.com/bitcoindatalabs/ln-upgrade-dynamics",
         "url": "https://arxiv.org/abs/2610.30350",
+        "explainer_url": "https://bitcoindatalabs.org/deep-dives/analyses/2026-11-who-patches-lightning/",
         "finding": "Lightning nodes patch on release and downstream platform packaging schedules (such as Umbrel), not when an upstream security advisory is published.",
         "key_metrics": {
             "gossip_usable_days": 814,
@@ -98,6 +100,7 @@ PAPERS: list[dict[str, Any]] = [
         "date": "2026-11-12",
         "repo": "https://github.com/bitcoindatalabs/ln-force-close-costs",
         "url": "https://arxiv.org/abs/2611.16311",
+        "explainer_url": "https://bitcoindatalabs.org/deep-dives/analyses/2026-11-lightning-force-closes/",
         "finding": "Fee spikes do not trigger waves of Lightning force closes; a force close costs 2-6x a cooperative close in fees, and forwarding nodes lost only 38 HTLC payments since 2021.",
         "key_metrics": {
             "total_channel_closes": 973581,
@@ -115,6 +118,113 @@ PAPERS: list[dict[str, Any]] = [
             "  howpublished = {arXiv:2611.16311 [cs.CR]},\n"
             "  doi          = {10.48550/arXiv.2611.16311},\n"
             "  url          = {https://arxiv.org/abs/2611.16311}\n"
+            "}"
+        ),
+    },
+    {
+        "id": "mempool-policy-adoption",
+        "num": "04",
+        "title": "Who Sets Bitcoin's Mempool Policy? Evidence from Blocks and Node Snapshots, 2024-2026",
+        "authors": "Saurabh Kumar",
+        "orcid": "0009-0004-7944-3492",
+        "arxiv": "2611.39760",
+        "version": "v1",
+        "doi": "10.48550/arXiv.2611.39760",
+        "category": "cs.CR",
+        "date": "2026-12-01",
+        "repo": "https://github.com/bitcoindatalabs/mempool-policy-adoption",
+        "url": "https://arxiv.org/abs/2611.39760",
+        "explainer_url": "https://bitcoindatalabs.org/deep-dives/analyses/2026-11-who-sets-mempool-policy/",
+        "finding": "Where a mempool policy change paid and needed only a setting, miners moved first (cutting fee floors 43 days before Core); Lightning safety rules (package relay / TRUC / P2A) reached half the hashrate 8 to 20 months after release.",
+        "key_metrics": {
+            "policy_changes_dated": 7,
+            "mining_pools_tracked": 22,
+            "fee_floor_miner_lead_days": 43,
+            "ln_safety_rules_half_hashrate_months": "8-20",
+        },
+        "bibtex": (
+            "@misc{kumar2026mempoolpolicyadoption,\n"
+            "  author       = {Kumar, Saurabh},\n"
+            "  title        = {Who Sets Bitcoin's Mempool Policy? Evidence from Blocks and Node Snapshots, 2024--2026},\n"
+            "  year         = {2026},\n"
+            "  eprint       = {2611.39760},\n"
+            "  archivePrefix= {arXiv},\n"
+            "  primaryClass = {cs.CR},\n"
+            "  doi          = {10.48550/arXiv.2611.39760},\n"
+            "  url          = {https://arxiv.org/abs/2611.39760}\n"
+            "}"
+        ),
+    },
+    {
+        "id": "cold-storage-key-rotation",
+        "num": "05",
+        "title": "When Do Bitcoin Holders Rotate Their Keys? Evidence from Wallet Vulnerability Disclosures, 2013-2026",
+        "authors": "Saurabh Kumar and Marisha Sahay",
+        "orcid": "0009-0004-7944-3492",
+        "arxiv": "2612.21075",
+        "version": "v1",
+        "doi": "10.48550/arXiv.2612.21075",
+        "category": "cs.CR",
+        "date": "2026-12-14",
+        "repo": "https://github.com/bitcoindatalabs/cold-storage-key-rotation",
+        "url": "https://arxiv.org/abs/2612.21075",
+        "explainer_url": "https://bitcoindatalabs.org/deep-dives/analyses/2026-12-when-holders-rotate-keys/",
+        "finding": "Holders rotated quickly under active theft (3.177x Week-1 rise in 2013; 4.349x and 114,003.48 BTC excess in 2026), not detectably after 2023 non-theft disclosures; single-key rotation took days and multisig longer while attackers swept 75.9% on day 0.",
+        "key_metrics": {
+            "android_2013_week1_did_ratio": 3.177,
+            "coldcard_2026_week1_rise_ratio": 4.349,
+            "coldcard_2026_30d_excess_btc": 114003.48,
+            "attacker_day0_share_pct": 75.9,
+            "multisig_median_lag_days": "5-6",
+            "multisig_outputs_drained": 0,
+        },
+        "bibtex": (
+            "@misc{kumar2026coldstorage,\n"
+            "  author       = {Kumar, Saurabh and Sahay, Marisha},\n"
+            "  title        = {When Do Bitcoin Holders Rotate Their Keys? Evidence from Wallet Vulnerability Disclosures, 2013--2026},\n"
+            "  year         = {2026},\n"
+            "  eprint       = {2612.21075},\n"
+            "  archivePrefix= {arXiv},\n"
+            "  primaryClass = {cs.CR},\n"
+            "  doi          = {10.48550/arXiv.2612.21075},\n"
+            "  url          = {https://arxiv.org/abs/2612.21075}\n"
+            "}"
+        ),
+    },
+    {
+        "id": "pq-exposure-migration",
+        "num": "06",
+        "title": "Do Bitcoin Holders Move Quantum-Exposed Coins? Evidence from Key-Level Exposure and Flows, 2009-2026",
+        "authors": "Saurabh Kumar and Marisha Sahay",
+        "orcid": "0009-0004-7944-3492",
+        "arxiv": "2612.26891",
+        "version": "v1",
+        "doi": "10.48550/arXiv.2612.26891",
+        "category": "cs.CR",
+        "date": "2026-12-16",
+        "repo": "https://github.com/bitcoindatalabs/pq-exposure-migration",
+        "url": "https://arxiv.org/abs/2612.26891",
+        "explainer_url": "https://bitcoindatalabs.org/deep-dives/analyses/2026-12-do-holders-move-quantum-coins/",
+        "finding": "Through Nov 30, 2026, 7.24M BTC (35.96% of supply) sat exposed at rest (73.3% reused hashes); 0 of 12 2024-2026 milestones triggered robust moves to fresh keys; early December rotation cut exposed supply by 878,277 BTC to 31.59% while 98.8% of P2PK stayed unspent.",
+        "key_metrics": {
+            "nov30_2026_exposed_btc": 7240000,
+            "nov30_2026_exposed_share_pct": 35.96,
+            "reused_hash_share_of_exposed_pct": 73.3,
+            "milestones_surviving_mtc": "0 of 12",
+            "dec01_to_dec13_drop_btc": -878277,
+            "dec13_exposed_share_pct": 31.59,
+            "p2pk_unspent_share_pct": 98.8,
+        },
+        "bibtex": (
+            "@misc{kumar2026pqexposure,\n"
+            "  author       = {Kumar, Saurabh and Sahay, Marisha},\n"
+            "  title        = {Do Bitcoin Holders Move Quantum-Exposed Coins? Evidence from Key-Level Exposure and Flows, 2009--2026},\n"
+            "  year         = {2026},\n"
+            "  eprint       = {2612.26891},\n"
+            "  archivePrefix= {arXiv},\n"
+            "  primaryClass = {cs.CR},\n"
+            "  doi          = {10.48550/arXiv.2612.26891},\n"
+            "  url          = {https://arxiv.org/abs/2612.26891}\n"
             "}"
         ),
     },
@@ -195,8 +305,29 @@ DATASETS: list[dict[str, str]] = [
         "id": "mining-pools-data",
         "repo": "mining-pools-data",
         "title": "Bitcoin Genesis-to-Present Mining Pool Attribution & HHI Concentration",
-        "coverage": "167 pools tracked through latest tip height",
+        "coverage": "167+ pools tracked through latest tip height",
         "tool": "get_mining_pool_concentration",
+    },
+    {
+        "id": "mempool-policy-adoption",
+        "repo": "mempool-policy-adoption",
+        "title": "Bitcoin Mempool Policy Adoption Across Mining Pools & Reachable Nodes (arXiv:2611.39760)",
+        "coverage": "7 policy changes (2024-2026) dated across 22 pools and node snapshots",
+        "tool": "get_mempool_policy_adoption",
+    },
+    {
+        "id": "cold-storage-key-rotation",
+        "repo": "cold-storage-key-rotation",
+        "title": "Bitcoin Cold-Storage Key Rotation After Wallet Vulnerability Disclosures (arXiv:2612.21075)",
+        "coverage": "Android 2013, Milk Sad/Randstorm 2023, and Coldcard 2026 disclosures through block 978,255",
+        "tool": "get_key_rotation_dynamics",
+    },
+    {
+        "id": "pq-exposure-migration",
+        "repo": "pq-exposure-migration",
+        "title": "Bitcoin Post-Quantum Key-Level Exposure & Flows under BIP 362 (arXiv:2612.26891)",
+        "coverage": "Monthly key-level stock & flows 2009-2026 + Dec 1-13, 2026 rotation check",
+        "tool": "get_pq_exposure_migration",
     },
 ]
 
@@ -668,4 +799,199 @@ def get_mining_pool_concentration(year: int = 2026, limit: int = 15) -> dict[str
         "hhi_index": round(hhi, 1),
         "top3_share_pct": top3_share,
         "top_pools": enriched[:lim],
+    }
+
+
+def get_mempool_policy_adoption(section: str = "summary") -> dict[str, Any]:
+    """Query empirical metrics from mempool-policy-adoption (arXiv:2611.39760)."""
+    sup = _clean_tex_value(data_client.load_json("mempool-policy-adoption", "data/supporting_numbers.json"))
+    reg = data_client.load_json("mempool-policy-adoption", "data/policy_registry.json")
+    sec = section.strip().lower()
+    if sec == "rules":
+        return {"paper": "arXiv:2611.39760", "policy_registry": reg}
+    if sec == "nodes":
+        na = data_client.load_json("mempool-policy-adoption", "data/node_adoption.json")
+        return {
+            "paper": "arXiv:2611.39760",
+            "data_date": na.get("data_date"),
+            "definitions": na.get("definitions"),
+            "rules": na.get("rules"),
+            "knots": na.get("knots"),
+            "crosscheck": na.get("crosscheck"),
+        }
+    if sec == "all":
+        return {
+            "paper": "arXiv:2611.39760",
+            "policy_registry": reg,
+            "supporting_numbers": sup,
+        }
+    return {
+        "paper": "arXiv:2611.39760",
+        "repo": "https://github.com/bitcoindatalabs/mempool-policy-adoption",
+        "explainer_url": "https://bitcoindatalabs.org/deep-dives/analyses/2026-11-who-sets-mempool-policy/",
+        "newest_core_tag": reg.get("newest_tag"),
+        "rule_count": len(reg.get("rules", [])),
+        "rules": [
+            {
+                "id": r.get("id") or r.get("rule_id"),
+                "name": r.get("name") or r.get("label"),
+                "core_version": r.get("core_version") or r.get("version"),
+            }
+            for r in (reg.get("rules") if isinstance(reg.get("rules"), list) else list(reg.get("rules", {}).values()))
+            if isinstance(r, dict)
+        ],
+        "total_number_keys": len(sup),
+        "key_metrics": {k: sup[k] for k in sorted(sup.keys())[:25]},
+    }
+
+
+def get_key_rotation_dynamics(section: str = "summary") -> dict[str, Any]:
+    """Query empirical metrics from cold-storage-key-rotation (arXiv:2612.21075)."""
+    events = data_client.load_json("cold-storage-key-rotation", "data/events.json")
+    reg = data_client.load_json("cold-storage-key-rotation", "data/headline_registered.json")
+    sec = section.strip().lower()
+    if sec == "events":
+        return {"paper": "arXiv:2612.21075", "events": events}
+    if sec == "headlines":
+        s1 = data_client.load_json("cold-storage-key-rotation", "data/headline_shock1.json")
+        s3 = data_client.load_json("cold-storage-key-rotation", "data/headline_shock3.json")
+        return {
+            "paper": "arXiv:2612.21075",
+            "registered": reg,
+            "android_2013": s1,
+            "coldcard_2026": s3,
+        }
+    if sec == "all":
+        manifest = data_client.load_json("cold-storage-key-rotation", "data/frozen_manifest.json")
+        return {
+            "paper": "arXiv:2612.21075",
+            "events": events,
+            "registered_headlines": reg,
+            "manifest": manifest,
+        }
+    return {
+        "paper": "arXiv:2612.21075",
+        "repo": "https://github.com/bitcoindatalabs/cold-storage-key-rotation",
+        "explainer_url": "https://bitcoindatalabs.org/deep-dives/analyses/2026-12-when-holders-rotate-keys/",
+        "pin_tip": events.get("pin_tip"),
+        "cut_date_utc": events.get("cut_date_utc"),
+        "event_count": len(events.get("events", [])),
+        "events": events.get("events", []),
+        "registered_summary": {
+            "title": reg.get("title"),
+            "data_cut": reg.get("data_cut"),
+            "item_count": len(reg.get("items", [])) if isinstance(reg.get("items"), (list, dict)) else 0,
+            "caveats": reg.get("caveats"),
+        },
+    }
+
+
+def get_pq_exposure_migration(section: str = "summary") -> dict[str, Any]:
+    """Query empirical metrics from pq-exposure-migration (arXiv:2612.26891)."""
+    manifest = data_client.load_json("pq-exposure-migration", "data/stage00_manifest.json")
+    dec = data_client.load_json("pq-exposure-migration", "data/stage06b_december_postcut.json")
+    sec = section.strip().lower()
+    if sec == "december_rotation":
+        return {
+            "paper": "arXiv:2612.26891",
+            "window": dec.get("window"),
+            "deltas": dec.get("deltas"),
+            "daily_checkpoints": dec.get("daily_checkpoints"),
+        }
+    if sec == "milestones":
+        ms = data_client.load_json("pq-exposure-migration", "data/stage04_milestones.json")
+        return {
+            "paper": "arXiv:2612.26891",
+            "settings": ms.get("settings"),
+            "primary": ms.get("primary"),
+            "placebo": ms.get("placebo"),
+        }
+    if sec == "all":
+        sup = data_client.load_json("pq-exposure-migration", "data/supporting_numbers.json")
+        return {
+            "paper": "arXiv:2612.26891",
+            "manifest": manifest,
+            "december_postcut_deltas": dec.get("deltas"),
+            "data_cut_height": sup.get("data_cut_height"),
+            "macro_count": len(sup.get("macros", {})),
+        }
+    deltas = dec.get("deltas", {})
+    nov30_dec13 = deltas.get("nov30_to_dec13", {})
+    return {
+        "paper": "arXiv:2612.26891",
+        "repo": "https://github.com/bitcoindatalabs/pq-exposure-migration",
+        "explainer_url": "https://bitcoindatalabs.org/deep-dives/analyses/2026-12-do-holders-move-quantum-coins/",
+        "pins": manifest.get("pins"),
+        "estimator_parity": manifest.get("estimator_parity"),
+        "december_postcut_window": dec.get("window"),
+        "nov30_to_dec13_rotation": {
+            "exposed_change_btc": nov30_dec13.get("exposed_change_btc"),
+            "exposed_share_pp": nov30_dec13.get("exposed_share_pp"),
+            "dormant_exposed_change_btc": nov30_dec13.get("dormant_exposed_change_btc"),
+            "by_type_exposed_change_btc": nov30_dec13.get("by_type_exposed_change_btc"),
+        },
+    }
+
+
+def lookup_ln_node(query: str, limit: int = 10) -> dict[str, Any]:
+    """Look up public Lightning Network nodes by alias substring or pubkey prefix in lightning-data.
+
+    Shows client FAMILY (LND, Core Lightning, LDK, Eclair) only when confidence is
+    operator/high/medium; never exposes software release versions or vulnerability flags.
+    """
+    q = query.strip()
+    if not q:
+        return {"query": q, "matched_count": 0, "nodes": []}
+    lim = max(1, min(int(limit), 50))
+    rows = data_client.query_parquet(
+        {"node_profile": ("lightning-data", "data/node_profile.parquet")},
+        """
+        SELECT pub_key, alias, entity, role, pleb_rank, total_capacity, total_channels,
+               med_fee_rate, med_base_fee, betweenness_centrality_rank,
+               eigenvector_centrality_rank, custom_pagerank_rank,
+               capacity_weighted_degree_rank, client_display, client_confidence,
+               snapshot_date
+        FROM node_profile
+        WHERE in_latest_gossip = true
+          AND (
+            lower(COALESCE(alias, '')) LIKE lower(?)
+            OR lower(COALESCE(entity, '')) LIKE lower(?)
+            OR lower(pub_key) LIKE lower(?)
+          )
+        ORDER BY COALESCE(pleb_rank, 999999) ASC, COALESCE(total_capacity, 0) DESC
+        LIMIT ?
+        """,
+        [f"%{q}%", f"%{q}%", f"{q}%", lim],
+    )
+    client_map = {"LND": "LND", "CLN": "Core Lightning (CLN)", "LDK": "LDK", "Eclair": "Eclair"}
+    results: list[dict[str, Any]] = []
+    for r in rows:
+        conf = str(r.get("client_confidence") or "").lower()
+        raw_cl = str(r.get("client_display") or "").replace(" (likely)", "").strip()
+        client_family = client_map.get(raw_cl, raw_cl) if conf in ("operator", "high", "medium") and raw_cl.lower() not in ("", "unknown") else None
+        pk = r["pub_key"]
+        cap_sats = int(round(float(r.get("total_capacity") or 0)))
+        results.append({
+            "pub_key": pk,
+            "alias": r.get("alias"),
+            "entity": r.get("entity"),
+            "role": r.get("role"),
+            "pleb_rank": r.get("pleb_rank"),
+            "total_capacity_sats": cap_sats,
+            "total_capacity_btc": round(cap_sats / 1e8, 4),
+            "total_channels": r.get("total_channels"),
+            "med_fee_rate_ppm": r.get("med_fee_rate"),
+            "med_base_fee_msat": r.get("med_base_fee"),
+            "betweenness_centrality_rank": r.get("betweenness_centrality_rank"),
+            "eigenvector_centrality_rank": r.get("eigenvector_centrality_rank"),
+            "custom_pagerank_rank": r.get("custom_pagerank_rank"),
+            "capacity_weighted_degree_rank": r.get("capacity_weighted_degree_rank"),
+            "client_family": client_family,
+            "snapshot_date": r.get("snapshot_date"),
+            "profile_url": f"https://lightning.bitcoindatalabs.org/profile.html?node={pk}",
+        })
+    return {
+        "query": q,
+        "matched_count": len(results),
+        "nodes": results,
     }

@@ -10,7 +10,7 @@
 
 Zero-clone **Model Context Protocol (MCP)** server for [Bitcoin Data Labs](https://bitcoindatalabs.org) open telemetry, open-source ecosystem security metrics, and reproducible empirical research.
 
-Query **1,009 ecosystem OSS repositories**, **Bitcoin Core governance & BIPs**, **developer funding**, **three peer-cited Lightning Network security studies (`arXiv:2610.20952`, `2610.30350`, `2611.16311`)**, **mining pool HHI concentration**, and **aggregate on-chain forensics** inside Claude, Cursor, Antigravity, or VS Code — without cloning any data repositories.
+Query **1,009 ecosystem OSS repositories**, **Bitcoin Core governance & BIPs**, **developer funding**, **six peer-cited Bitcoin & Lightning security studies (`arXiv:2610.20952`, `2610.30350`, `2611.16311`, `2611.39760`, `2612.21075`, `2612.26891`), live Lightning node PlebRank lookup**, **mining pool HHI concentration**, and **aggregate on-chain forensics** inside Claude, Cursor, Antigravity, or VS Code — without cloning any data repositories.
 
 ---
 
@@ -48,15 +48,18 @@ pytest -v
 
 ---
 
-## Datasets, Tools & Resources (`11` Repositories, `13` Tools, `7` Resources)
+## Datasets, Tools & Resources (`14` Repositories, `17` Tools, `9` Resources)
 
 | Repository | MCP Tool | Empirical Coverage |
 | :--- | :--- | :--- |
-| Meta / Papers | `list_datasets`, `get_research_papers` | Full catalog + summaries, arXiv DOIs & BibTeX for the 3 Lightning security papers |
+| Meta / Papers | `list_datasets`, `get_research_papers` | Full catalog + summaries, arXiv DOIs, explainer URLs & BibTeX for all 6 Bitcoin & Lightning arXiv papers |
 | [`ln-client-diversity`](https://github.com/bitcoindatalabs/ln-client-diversity) | `get_ln_client_diversity` | 857 gossip snapshots, 132,360 closes, 2026 CLN shutdown metrics (`arXiv:2610.20952`) |
 | [`ln-upgrade-dynamics`](https://github.com/bitcoindatalabs/ln-upgrade-dynamics) | `get_ln_upgrade_dynamics` | 814 usable daily snapshots, 12 disclosures, release-line patch lag (`arXiv:2610.30350`) |
 | [`ln-force-close-costs`](https://github.com/bitcoindatalabs/ln-force-close-costs) | `get_ln_force_close_costs` | 973,581 channel closes (523,815 force closes) through block 974,041 (`arXiv:2611.16311`) |
-| [`lightning-data`](https://github.com/bitcoindatalabs/lightning-data) | `get_ln_network_snapshot` | Weekly network snapshot + DuckDB PlebRank top-node leaderboard (`node_rank.parquet`) |
+| [`mempool-policy-adoption`](https://github.com/bitcoindatalabs/mempool-policy-adoption) | `get_mempool_policy_adoption` | 7 Bitcoin Core mempool policy changes dated across 22 pools and node snapshots (`arXiv:2611.39760`) |
+| [`cold-storage-key-rotation`](https://github.com/bitcoindatalabs/cold-storage-key-rotation) | `get_key_rotation_dynamics` | Wallet vulnerability disclosures (Android 2013, 2023 non-theft, Coldcard 2026) key rotation lags (`arXiv:2612.21075`) |
+| [`pq-exposure-migration`](https://github.com/bitcoindatalabs/pq-exposure-migration) | `get_pq_exposure_migration` | Key-level BIP 362 quantum-exposed Bitcoin supply & flows, 2009–2026 (`arXiv:2612.26891`) |
+| [`lightning-data`](https://github.com/bitcoindatalabs/lightning-data) | `get_ln_network_snapshot`, `lookup_ln_node` | Weekly network snapshot + DuckDB PlebRank top-node leaderboard & live node lookup by alias/pubkey (`node_profile.parquet`) |
 | [`orange-dev-tracker`](https://github.com/bitcoindatalabs/orange-dev-tracker) | `get_core_dev_health` | Monthly *State of Bitcoin Core* engineering KPIs, review health & maintainer footprints |
 | [`orange-dev-data`](https://github.com/bitcoindatalabs/orange-dev-data) | `get_core_dev_health`, `get_bip_status` | Maintainer footprints + DuckDB search over 218 BIPs (`Deployed`, `Draft`, `Closed`, `Complete`) |
 | [`orange-funding-data`](https://github.com/bitcoindatalabs/orange-funding-data) | `get_ecosystem_funding` | 20 funding organizations & 277 sponsored open-source developers |

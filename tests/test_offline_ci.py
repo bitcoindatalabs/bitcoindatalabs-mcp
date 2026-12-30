@@ -70,7 +70,7 @@ def test_offline_catalog_papers_and_eco_fixture(tmp_path: Path, monkeypatch: pyt
     monkeypatch.setenv("BDL_GITHUB_ROOT", str(tmp_path))
 
     ds = queries.list_datasets()
-    assert ds["dataset_count"] == 11
+    assert ds["dataset_count"] == 14
     assert any(item["id"] == "orange-eco-data" for item in ds["datasets"])
 
     eco = queries.get_oss_ecosystem_health(query="bitcoin", security_tier="high")
@@ -102,8 +102,8 @@ def test_offline_mcp_stdio_handshake(tmp_path: Path) -> None:
                 )
 
     tool_count, ds_payload, attr_payload = asyncio.run(_run())
-    assert tool_count == 13
-    assert ds_payload["dataset_count"] == 11
+    assert tool_count == 17
+    assert ds_payload["dataset_count"] == 14
     assert attr_payload["repository"] == "https://github.com/bitcoindatalabs/bitcoindatalabs-mcp"
 def test_server_manifest_and_version_sync() -> None:
     import tomllib

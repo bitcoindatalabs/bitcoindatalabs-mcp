@@ -46,13 +46,17 @@ async def _run_stdio_roundtrip() -> tuple[list[str], list[str], list[str], dict,
 @pytest.mark.skipif(not (LOCAL_ROOT / "ln-force-close-costs").is_dir(), reason="Requires local datalabs repos")
 def test_mcp_stdio_protocol_roundtrip() -> None:
     tool_names, resource_uris, prompt_names, fc_payload, attr_payload = asyncio.run(_run_stdio_roundtrip())
-    assert len(tool_names) == 13
+    assert len(tool_names) == 17
     assert "get_oss_ecosystem_health" in tool_names
     assert "get_coldcard_forensics_summary" in tool_names
     assert "get_mining_pool_concentration" in tool_names
-    assert len(resource_uris) == 7
+    assert "get_mempool_policy_adoption" in tool_names
+    assert "get_key_rotation_dynamics" in tool_names
+    assert "get_pq_exposure_migration" in tool_names
+    assert "lookup_ln_node" in tool_names
+    assert len(resource_uris) == 9
     assert "bdl://ecosystem" in resource_uris
     assert "bdl://papers" in resource_uris
-    assert len(prompt_names) == 3
+    assert len(prompt_names) == 4
     assert fc_payload["counts"]["force_closes"] == 523815
     assert attr_payload["orcid"] == "0009-0004-7944-3492"

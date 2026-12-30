@@ -11,8 +11,8 @@ authors:
 repository-code: "https://github.com/bitcoindatalabs/bitcoindatalabs-mcp"
 url: "https://bitcoindatalabs.org"
 license: MIT
-version: 0.1.2
-date-released: 2026-12-03
+version: 0.2.0
+date-released: 2026-12-30
 keywords:
   - Bitcoin
   - Lightning Network

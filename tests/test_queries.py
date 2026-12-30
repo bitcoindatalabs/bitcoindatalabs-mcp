@@ -23,12 +23,12 @@ def _use_local_root(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_list_datasets_and_papers() -> None:
     ds = queries.list_datasets()
-    assert ds["dataset_count"] == 11
+    assert ds["dataset_count"] == 14
     assert ds["attribution"]["orcid"] == "0009-0004-7944-3492"
 
     papers = queries.get_research_papers()
-    assert papers["count"] == 3
-    assert {p["arxiv"] for p in papers["papers"]} == {"2610.20952", "2610.30350", "2611.16311"}
+    assert papers["count"] == 6
+    assert {p["arxiv"] for p in papers["papers"]} == {"2610.20952", "2610.30350", "2611.16311", "2611.39760", "2612.21075", "2612.26891"}
 
 
 def test_lightning_research_queries() -> None:
@@ -83,3 +83,25 @@ def test_oss_ecosystem_coldcard_and_mining_concentration() -> None:
     assert mining["total_blocks_in_year"] > 40000
     assert mining["hhi_index"] > 0
     assert 0 < mining["top3_share_pct"] <= 100
+
+
+def test_new_v02_papers_and_node_lookup() -> None:
+    mp = queries.get_mempool_policy_adoption("summary")
+    assert mp["paper"] == "arXiv:2611.39760"
+    assert mp["rule_count"] >= 7
+    assert mp["total_number_keys"] > 10
+
+    kr = queries.get_key_rotation_dynamics("summary")
+    assert kr["paper"] == "arXiv:2612.21075"
+    assert kr["event_count"] >= 3
+
+    pq = queries.get_pq_exposure_migration("summary")
+    assert pq["paper"] == "arXiv:2612.26891"
+    assert pq["nov30_to_dec13_rotation"]["exposed_change_btc"] < -800000
+
+    acinq = queries.lookup_ln_node("ACINQ", limit=5)
+    assert acinq["matched_count"] >= 1
+    top = acinq["nodes"][0]
+    assert top["pub_key"] == "03864ef025fde8fb587d989186ce6a4a186895ee44a926bfc370e2c366597a3f8f"
+    assert top["total_channels"] > 500
+    assert top["client_family"] == "Eclair"

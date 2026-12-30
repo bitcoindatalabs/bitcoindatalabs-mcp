@@ -23,16 +23,16 @@ mcp = MCPServer(
     title="Bitcoin Data Labs MCP",
     description=(
         "Zero-clone open telemetry from Bitcoin Data Labs (501(c)(3)): 1,009-repo OSS ecosystem "
-        "security posture, Bitcoin Core engineering health, BIPs, developer funding, Lightning "
-        "security papers (arXiv:2610.20952, 2610.30350, 2611.16311), mining pool HHI, and forensic aggregates."
+        "security posture, Bitcoin Core engineering health, BIPs, developer funding, 6 arXiv cs.CR "
+        "security studies (Lightning, mempool policy, key rotation, post-quantum exposure), live LN node lookup, mining HHI, and forensic aggregates."
     ),
     instructions=(
         "Use list_datasets() to discover all available Bitcoin Data Labs repositories, "
-        "get_research_papers() for Lightning security paper metrics and BibTeX, and domain tools "
+        "get_research_papers() for all 6 arXiv paper metrics and BibTeX, lookup_ln_node() for live Lightning node lookup, and domain tools "
         "(get_ln_client_diversity, get_ln_upgrade_dynamics, get_ln_force_close_costs, "
         "get_ln_network_snapshot, get_core_dev_health, get_bip_status, get_ecosystem_funding, "
         "get_oss_app_stats, get_oss_ecosystem_health, get_coldcard_forensics_summary, "
-        "get_mining_pool_concentration) for live empirical queries."
+        "get_mining_pool_concentration, get_mempool_policy_adoption, get_key_rotation_dynamics, get_pq_exposure_migration, lookup_ln_node) for live empirical queries."
     ),
     website_url="https://bitcoindatalabs.org",
 )
@@ -141,6 +141,30 @@ def get_mining_pool_concentration(year: int = 2026, limit: int = 15) -> dict[str
     return queries.get_mining_pool_concentration(year=year, limit=limit)
 
 
+@mcp.tool(annotations=READ_ONLY_ANNOTATIONS)
+def get_mempool_policy_adoption(section: str = "summary") -> dict[str, Any]:
+    """Query Bitcoin mempool policy adoption across 22 mining pools and reachable nodes (arXiv:2611.39760). Section: summary | rules | nodes | all."""
+    return queries.get_mempool_policy_adoption(section=section)
+
+
+@mcp.tool(annotations=READ_ONLY_ANNOTATIONS)
+def get_key_rotation_dynamics(section: str = "summary") -> dict[str, Any]:
+    """Query Bitcoin cold-storage key rotation after wallet vulnerability disclosures, 2013-2026 (arXiv:2612.21075). Section: summary | events | headlines | all."""
+    return queries.get_key_rotation_dynamics(section=section)
+
+
+@mcp.tool(annotations=READ_ONLY_ANNOTATIONS)
+def get_pq_exposure_migration(section: str = "summary") -> dict[str, Any]:
+    """Query Bitcoin post-quantum key-level exposure and flows under BIP 362, 2009-2026 (arXiv:2612.26891). Section: summary | december_rotation | milestones | all."""
+    return queries.get_pq_exposure_migration(section=section)
+
+
+@mcp.tool(annotations=READ_ONLY_ANNOTATIONS)
+def lookup_ln_node(query: str, limit: int = 10) -> dict[str, Any]:
+    """Look up public Bitcoin Lightning Network nodes by alias, entity, or pubkey prefix (PlebRank, capacity, channels, fees, centrality, client family)."""
+    return queries.lookup_ln_node(query=query, limit=limit)
+
+
 @mcp.resource("bdl://attribution", mime_type="application/json")
 def attribution_resource() -> str:
     """Bitcoin Data Labs attribution, ORCID, and CC BY 4.0 / MIT licensing metadata."""
@@ -183,6 +207,18 @@ def coldcard_summary_resource() -> str:
     return _json_str(queries.get_coldcard_forensics_summary())
 
 
+@mcp.resource("bdl://mempool/policy", mime_type="application/json")
+def mempool_policy_resource() -> str:
+    """Bitcoin mempool policy adoption summary across pools and reachable nodes (arXiv:2611.39760)."""
+    return _json_str(queries.get_mempool_policy_adoption(section="summary"))
+
+
+@mcp.resource("bdl://quantum/exposure", mime_type="application/json")
+def quantum_exposure_resource() -> str:
+    """Bitcoin post-quantum key-level exposure and December 2026 rotation summary (arXiv:2612.26891)."""
+    return _json_str(queries.get_pq_exposure_migration(section="summary"))
+
+
 @mcp.prompt(description="Generate an empirical Lightning security & operational resilience brief from BDL's 3 arXiv papers.")
 def lightning_security_brief() -> str:
     return (
@@ -210,6 +246,17 @@ def regulatory_data_brief(topic: str = "custody, OSS supply-chain security, and 
         "1. Call get_coldcard_forensics_summary() for cryptographic RNG failure evidence.\n"
         "2. Call get_oss_ecosystem_health() and get_ln_upgrade_dynamics() for OSS security posture & patch-lag telemetry.\n"
         "3. Call get_ln_force_close_costs() for settlement resilience and cite exact arXiv DOIs and Bitcoin Data Labs attribution."
+    )
+
+
+@mcp.prompt(description="Synthesize all 6 Bitcoin Data Labs arXiv cs.CR security studies (Lightning, mempool policy, key rotation, quantum exposure).")
+def bitcoin_security_research_brief() -> str:
+    return (
+        "Produce a structured empirical brief across all 6 Bitcoin Data Labs arXiv studies using bitcoindatalabs-mcp:\n"
+        "1. Call get_research_papers() for all 6 arXiv DOIs and canonical citations.\n"
+        "2. Call get_ln_client_diversity(), get_ln_upgrade_dynamics(), get_ln_force_close_costs(), "
+        "get_mempool_policy_adoption(), get_key_rotation_dynamics(), and get_pq_exposure_migration().\n"
+        "3. Highlight concrete empirical findings with exact Bitcoin Data Labs citations and explainer URLs."
     )
 
 

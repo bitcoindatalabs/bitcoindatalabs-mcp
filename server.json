@@ -2,17 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bitcoindatalabs/bitcoindatalabs-mcp",
   "title": "Bitcoin Data Labs MCP",
-  "description": "Zero-clone Bitcoin, Lightning & 1,009-repo OSS telemetry: Core health, BIPs & mining HHI.",
+  "description": "Zero-clone Bitcoin & Lightning telemetry: 6 arXiv studies, LN lookup, Core health, BIPs & HHI.",
   "repository": {
     "url": "https://github.com/bitcoindatalabs/bitcoindatalabs-mcp",
     "source": "github"
   },
-  "version": "0.1.2",
+  "version": "0.2.0",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "bitcoindatalabs-mcp",
-      "version": "0.1.2",
+      "version": "0.2.0",
       "transport": {
         "type": "stdio"
       },

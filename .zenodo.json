@@ -1,7 +1,6 @@
-
 {
   "title": "bitcoindatalabs-mcp: Zero-Clone Model Context Protocol Server for Bitcoin Data Labs Open Datasets",
-  "description": "Open-source Model Context Protocol (MCP) server exposing reproducible empirical datasets from Bitcoin Data Labs (501(c)(3)), covering 1,009-repo open-source software security posture, Bitcoin Core engineering governance, BIP status, developer funding, Lightning Network security research (arXiv:2610.20952, arXiv:2610.30350, arXiv:2611.16311), mining pool concentration, and Coldcard RNG forensic aggregates.",
+  "description": "Open-source Model Context Protocol (MCP) server exposing reproducible empirical datasets from Bitcoin Data Labs (501(c)(3)), covering 6 arXiv cs.CR security studies (arXiv:2610.20952, 2610.30350, 2611.16311, 2611.39760, 2612.21075, 2612.26891), live Lightning node PlebRank lookup, 1,009-repo OSS security posture, Bitcoin Core governance, BIPs, developer funding, mining HHI, and forensic aggregates.",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -33,6 +32,21 @@
     },
     {
       "identifier": "10.48550/arXiv.2611.16311",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2611.39760",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2612.21075",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2612.26891",
       "relation": "references",
       "scheme": "doi"
     }

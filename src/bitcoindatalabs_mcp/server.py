@@ -8,7 +8,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
-from bitcoindatalabs_mcp import tools
+from bitcoindatalabs_mcp import sql_sandbox, tools
 
 READ_ONLY_ANNOTATIONS = ToolAnnotations(
     readOnlyHint=True,
@@ -33,6 +33,7 @@ mcp = MCPServer(
         "- For recurring briefings & newsletters, call get_report(report_type='twib'|'core_monthly'|'ln_weekly'|'ln_monthly'|'deep_dives').\n"
         "- For time-series questions ('how many PRs merged in 2026?', 'mining HHI trend', 'LN capacity'), call get_metric(metric_id, start, end, granularity).\n"
         "- For rankings ('biggest contributor', 'top reviewers', 'top LN hubs', 'top mining pools', 'top OSS apps'), call get_leaderboard(board, period).\n"
+        "- For custom ad-hoc cross-table analysis (local uvx only): call describe_table() to inspect 14 SHA-256-verified Parquet tables, then run read-only query_sql(sql).\n"
         "- For entity lookups: lookup_contributor(), lookup_ln_nodes(queries=[...]), lookup_mining_pool(), lookup_ecosystem_project(), lookup_funding(), get_l2_audit(), get_bip_status(), search_discussions(), search_research().\n"
         "Integrity rules: ALWAYS cite provenance.citation ('Source: Bitcoin Data Labs (bitcoindatalabs.org)') and provenance.data_through; "
         "respect period_complete and mining sampling-noise caveats; never claim BDL covers BTC spot price, ETF flows, or exchange reserves."
@@ -182,6 +183,25 @@ def search_research(
 ) -> dict[str, Any]:
     """Search Bitcoin Data Labs' 6 arXiv cs.CR security studies (DOIs, BibTeX, empirical metrics) and Coldcard weak-RNG aggregate forensics."""
     return tools.search_research(query=query, study=study, section=section)
+
+
+
+
+# =============================================================================
+# 2 LOCAL-ONLY POWER TOOLS (v1.1 — Python uvx stdio ONLY, NEVER hosted remotely)
+# =============================================================================
+
+
+@mcp.tool(annotations=READ_ONLY_ANNOTATIONS)
+def describe_table(table_name: str | None = None) -> dict[str, Any]:
+    """[Local uvx only] List all 14 SHA-256-verified Bitcoin Data Labs Parquet tables (core_prs, core_commits, core_contributors, core_review_metrics, core_bips, eco_developers, eco_repo_health, eco_monthly_trends, ln_nodes, ln_channels, ln_ranks, mining_blocks, l2_liquid_reserves, l2_liquid_pegouts) or inspect one table's columns, caveats, and 3 sample rows."""
+    return sql_sandbox.describe_table(table_name=table_name)
+
+
+@mcp.tool(annotations=READ_ONLY_ANNOTATIONS)
+def query_sql(sql: str, limit: int = 200) -> dict[str, Any]:
+    """[Local uvx only] Execute a sandboxed, read-only DuckDB SELECT/WITH query across allowlisted SHA-256-verified Bitcoin Data Labs Parquet tables. Auto-detects referenced tables (call describe_table() first). Results carry non-published-BDL custom-analysis attribution."""
+    return sql_sandbox.query_sql(sql=sql, limit=limit)
 
 
 # =============================================================================

@@ -66,6 +66,14 @@ claude mcp add bitcoindatalabs -- uvx bitcoindatalabs-mcp@latest
 
 ---
 
+
+### Local-Only Power Tools (`v1.1` — `uvx` Stdio Only)
+
+When running locally via `uvx bitcoindatalabs-mcp@latest`, two additional sandboxed DuckDB SQL tools are registered alongside the 13 core tools (never hosted on the free Cloudflare Worker):
+
+- **`describe_table(table_name=None)`** — Lists all **14 allowlisted, PII-scrubbed, SHA-256-verified Parquet tables** (~18.4 MB total across `core_prs`, `core_commits`, `core_contributors`, `core_review_metrics`, `core_bips`, `eco_developers`, `eco_repo_health`, `eco_monthly_trends`, `ln_nodes`, `ln_channels`, `ln_ranks`, `mining_blocks`, `l2_liquid_reserves`, `l2_liquid_pegouts`) or returns exact schema, caveats, and 3 sample rows.
+- **`query_sql(sql, limit=200)`** — Auto-detects referenced tables, downloads & SHA-256-caches only those Parquets from immutable dated `bitcoindatalabs/mcp-data` Releases, preloads them as `TEMP TABLE`s, locks down DuckDB (`enable_external_access=false`, `autoload_known_extensions=false`, `lock_configuration=true`, 512 MB RAM, 15s timeout), and stamps custom results as non-published BDL analysis.
+
 ## Privacy, Integrity & Attribution Guarantees
 - **Data License:** CC BY 4.0 — Credit: `Source: Bitcoin Data Labs (bitcoindatalabs.org)`
 - **Code License:** MIT

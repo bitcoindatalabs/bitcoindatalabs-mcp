@@ -53,3 +53,25 @@ def test_remote_production_streamable_http_mcp() -> None:
                 assert payload["data"]["latest_reserves"]["reserve_btc"] > 500
 
     asyncio.run(_run())
+
+
+def test_remote_production_parquet_release_and_sql(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Verify live GitHub Release Parquet download, SHA-256 verification, and sandboxed DuckDB SQL."""
+    from bitcoindatalabs_mcp import manifest_client as mc
+    from bitcoindatalabs_mcp import sql_sandbox
+
+    mc.reset_memory_cache()
+    monkeypatch.setenv("BDL_MANIFEST_URL", "https://raw.githubusercontent.com/bitcoindatalabs/mcp-data/main/manifest.json")
+    monkeypatch.setenv("BDL_MCP_CACHE_DIR", str(tmp_path))
+
+    cat = sql_sandbox.describe_table()
+    assert cat["data"]["table_count"] == 14
+
+    r = sql_sandbox.query_sql(
+        "SELECT status, COUNT(*) AS n FROM core_bips GROUP BY 1 ORDER BY 2 DESC LIMIT 5"
+    )
+    assert r["data"]["row_count"] >= 3
+    assert "not a published Bitcoin Data Labs figure" in r["provenance"]["citation"]
+    # Verify SHA-256 cached parquet file exists inside tmp_path/sha256/
+    cached = list((tmp_path / "sha256").glob("*.parquet"))
+    assert len(cached) == 1

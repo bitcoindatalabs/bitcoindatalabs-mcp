@@ -246,3 +246,68 @@ def enforce_byte_budget(payload: dict[str, Any], max_bytes: int = SOFT_RESPONSE_
         if len(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) <= max_bytes:
             break
     return out
+
+
+def list_registered_tables() -> dict[str, dict[str, Any]]:
+    """Return registered Phase 2 Parquet table metadata from manifest.json."""
+    manifest, _, _ = get_manifest()
+    tables = manifest.get("tables")
+    return dict(tables) if isinstance(tables, dict) else {}
+
+
+def load_parquet_table_path(table_name: str) -> tuple[Path, dict[str, Any]]:
+    """Resolve, download (if remote), SHA-256 verify, and return the local cached Parquet path for a registered table."""
+    clean = table_name.strip().lower()
+    tables = list_registered_tables()
+    if clean not in tables:
+        valid = sorted(tables.keys())
+        raise ValueError(f"Unknown table '{table_name}'. Registered tables: {valid}")
+
+    meta = tables[clean]
+    expected_sha = str(meta.get("sha256") or "")
+    filename = str(meta.get("filename") or f"{clean}.parquet")
+
+    # 1. Local built manifest staging shortcut (for offline/CI testing via BDL_MANIFEST_URL=file://...)
+    local_mp = _local_manifest_path(get_manifest_url())
+    if local_mp is not None:
+        staged = local_mp.parent / "parquets_staging" / filename
+        if staged.is_file():
+            if expected_sha:
+                actual = hashlib.sha256(staged.read_bytes()).hexdigest()
+                if actual != expected_sha:
+                    raise ValueError(f"SHA-256 mismatch on local staged Parquet {staged}")
+            return staged, meta
+
+    # 2. Content-addressed SHA-256 disk cache
+    cache_root = get_cache_dir() / "sha256"
+    cache_root.mkdir(parents=True, exist_ok=True)
+    cache_file = cache_root / f"{expected_sha or clean}.parquet"
+    if expected_sha and cache_file.is_file():
+        return cache_file, meta
+
+    # 3. Stream download from immutable dated GitHub Release URL with SHA-256 verification
+    url = str(meta.get("url") or "")
+    if not url:
+        raise RuntimeError(f"Manifest entry for table '{clean}' has no download URL.")
+
+    h = hashlib.sha256()
+    fd, tmp_name = tempfile.mkstemp(prefix=".tmp_pq_", suffix=".parquet", dir=str(cache_root))
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "wb") as out_f:
+            with httpx.Client(timeout=120.0, follow_redirects=True) as client:
+                with client.stream("GET", url, headers={"User-Agent": "bitcoindatalabs-mcp/1.1"}) as resp:
+                    resp.raise_for_status()
+                    for chunk in resp.iter_bytes(chunk_size=1 << 18):
+                        if chunk:
+                            out_f.write(chunk)
+                            h.update(chunk)
+        actual_sha = h.hexdigest()
+        if expected_sha and actual_sha != expected_sha:
+            raise ValueError(f"SHA-256 verification failed for {clean}: expected {expected_sha}, got {actual_sha}")
+        os.replace(tmp_path, cache_file)
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        raise
+
+    return cache_file, meta

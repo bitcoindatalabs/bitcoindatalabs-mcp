@@ -115,7 +115,7 @@ def test_offline_mcp_stdio_handshake(tmp_path: Path) -> None:
                 )
 
     t_names, r_uris, p_names, cat_payload, attr_payload = asyncio.run(_run())
-    assert len(t_names) == 13
+    assert len(t_names) == 15
     assert "get_metric" in t_names
     assert "get_report" in t_names
     assert "lookup_ln_nodes" in t_names
